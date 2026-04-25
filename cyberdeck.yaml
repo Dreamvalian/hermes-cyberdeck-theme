@@ -104,7 +104,7 @@ customCSS: |
   }
 
   /* ── Ambient background glow ── */
-  ::before is not a valid selector, so we use a pseudo-element workaround on body */
+  /* Note: we apply ::after on :root and ::before on body separately below */
   body {
     background: linear-gradient(135deg, #03030a 0%, #06061a 40%, #03030a 70%, #0a0618 100%);
   }
