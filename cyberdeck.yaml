@@ -1,40 +1,44 @@
 # Cyberdeck — Hermes Dashboard Theme
 #
-# A neon cyberpunk theme with hot pink + electric cyan on deep void black.
-# Pairs with the agent-monitor plugin for the full cockpit experience, or
-# stands alone as a visually striking dark theme.
+# A brutalist cyberdeck theme — void black + hot magenta + electric cyan.
+# No glossy 80s nostalgia. Clean grid lines, sharp corners, aggressive glow.
+# Pairs with the agent-monitor plugin for a full ops monitoring experience.
 #
 # Install:
 #   cp cyberdeck.yaml ~/.hermes/dashboard-themes/
-#   Then select "Cyberdeck" from the theme switcher in the dashboard.
+#   Select "Cyberdeck" from the theme switcher.
 #
-# Demonstrates: palette (3-layer), typography (Orbitron + Share Tech Mono),
-# layoutVariant (cockpit), componentStyles (notched cards, glowing borders),
-# colorOverrides (neon pink/cyan), customCSS (scanlines + glow effects).
+# What sets this apart from Synthwave:
+# - Void-black base (#03030a) with cold blue undertone, not purple
+# - Hard-shadow neon glow (no blur gradient fuziness)
+# - Perspective grid floor (not just scanlines)
+# - Glitch flicker on active states
+# - Aggressive angular clip-paths throughout
+# - Custom neon scrollbar
 
 name: cyberdeck
 label: "Cyberdeck"
-description: "Neon cyberpunk — hot pink + electric cyan on void black"
+description: "Brutalist cyberdeck — void black, hot magenta, electric cyan"
 
 # ------- palette (3-layer) -------
 palette:
-  background: "#0a0a0f"
-  midground: "#f0f0ff"
+  background: "#03030a"
+  midground: "#f0f8ff"
   foreground:
     hex: "#ff00ff"
-    alpha: 0.15
-  warmGlow: "rgba(255, 0, 255, 0.15)"
-  noiseOpacity: 0.4
+    alpha: 0.2
+  warmGlow: "rgba(0, 255, 255, 0.08)"
+  noiseOpacity: 0.5
 
 # ------- typography -------
 typography:
-  fontSans: '"Orbitron", "Eurostile", "Bank Gothic", "Impact", sans-serif'
-  fontMono: '"Share Tech Mono", "JetBrains Mono", ui-monospace, monospace'
-  fontDisplay: '"Orbitron", "Eurostile", "Impact", sans-serif'
-  fontUrl: "https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Share+Tech+Mono&display=swap"
+  fontSans: '"Space Grotesk", "Orbitron", "Eurostile", "Bank Gothic", sans-serif'
+  fontMono: '"JetBrains Mono", "Share Tech Mono", ui-monospace, monospace'
+  fontDisplay: '"Space Grotesk", "Orbitron", "Impact", sans-serif'
+  fontUrl: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
   baseSize: "14px"
   lineHeight: "1.5"
-  letterSpacing: "0.05em"
+  letterSpacing: "0.04em"
 
 # ------- layout -------
 layout:
@@ -42,30 +46,31 @@ layout:
   density: "compact"
 
 # ------- layout variant -------
-# 'cockpit' reserves a 260px left rail for slot plugins.
-# Without a paired slot plugin the rail shows a minimal placeholder.
 layoutVariant: cockpit
 
 # ------- assets -------
 assets:
-  bg: "linear-gradient(135deg, #0a0a0f 0%, #12061a 50%, #0a0a0f 100%)"
+  bg: "linear-gradient(180deg, #03030a 0%, #05050f 50%, #03030a 100%)"
   hero: ""
   crest: ""
 
 # ------- component chrome -------
 componentStyles:
   card:
-    # Cyberdeck notched corners — aggressive angular cuts.
-    clipPath: "polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px)"
-    background: "linear-gradient(180deg, rgba(20, 0, 35, 0.92) 0%, rgba(8, 4, 16, 0.96) 100%)"
-    boxShadow: "inset 0 0 0 1px rgba(0, 255, 255, 0.25), 0 0 24px -6px rgba(255, 0, 255, 0.35)"
+    clipPath: "polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px)"
+    background: "linear-gradient(180deg, rgba(8, 0, 20, 0.96) 0%, rgba(3, 3, 10, 0.98) 100%)"
+    boxShadow: "inset 0 0 0 1px rgba(0, 255, 255, 0.2), inset -4px -4px 0 0 rgba(255, 0, 255, 0.08), 0 0 30px -8px rgba(255, 0, 255, 0.4)"
   header:
-    background: "linear-gradient(180deg, rgba(16, 0, 28, 0.95) 0%, rgba(8, 4, 16, 0.9) 100%)"
+    background: "linear-gradient(180deg, rgba(6, 0, 16, 0.98) 0%, rgba(3, 3, 10, 0.96) 100%)"
+    boxShadow: "0 2px 0 0 rgba(0, 255, 255, 0.15)"
   sidebar:
-    background: "linear-gradient(180deg, rgba(12, 0, 22, 0.92) 0%, rgba(6, 2, 14, 0.95) 100%)"
+    background: "linear-gradient(180deg, rgba(4, 0, 14, 0.98) 0%, rgba(2, 2, 8, 0.99) 100%)"
+    boxShadow: "inset 0 0 30px -10px rgba(0, 255, 255, 0.1)"
   tab:
-    clipPath: "polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%)"
-    background: "rgba(255, 0, 255, 0.08)"
+    clipPath: "polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%)"
+    background: "rgba(255, 0, 255, 0.06)"
+  footer:
+    background: "rgba(3, 3, 10, 0.95)"
   backdrop:
     backgroundSize: "cover"
     backgroundPosition: "center"
@@ -77,90 +82,234 @@ colorOverrides:
   primary: "#ff00ff"
   primaryForeground: "#ffffff"
   accent: "#00ffff"
-  accentForeground: "#000000"
+  accentForeground: "#03030a"
   ring: "#00ffff"
   success: "#00ff88"
   warning: "#ffcc00"
   destructive: "#ff0044"
-  border: "rgba(0, 255, 255, 0.25)"
-  muted: "rgba(0, 255, 255, 0.1)"
-  mutedForeground: "rgba(0, 255, 255, 0.6)"
+  border: "rgba(0, 255, 255, 0.2)"
+  muted: "rgba(0, 255, 255, 0.08)"
+  mutedForeground: "rgba(0, 255, 255, 0.55)"
+  popover: "rgba(6, 0, 16, 0.98)"
+  popoverForeground: "#f0f8ff"
 
 # ------- customCSS -------
 customCSS: |
-  /* Ambient cyan glow on the body */
-  :root::before {
-    content: "";
-    position: fixed;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    pointer-events: none;
-    z-index: 0;
-    background: radial-gradient(
-      ellipse at 30% 20%,
-      rgba(255, 0, 255, 0.06) 0%,
-      transparent 50%
-    ),
-    radial-gradient(
-      ellipse at 70% 80%,
-      rgba(0, 255, 255, 0.04) 0%,
-      transparent 50%
-    );
+  /* ── Void atmosphere ── */
+  :root {
+    --void-black: #03030a;
+    --cyber-cyan: #00ffff;
+    --cyber-magenta: #ff00ff;
+    --cyber-dim: rgba(0, 255, 255, 0.12);
   }
 
-  /* Scanline overlay — subtle CRT effect */
+  /* ── Ambient background glow ── */
+  ::before is not a valid selector, so we use a pseudo-element workaround on body */
+  body {
+    background: linear-gradient(135deg, #03030a 0%, #06061a 40%, #03030a 70%, #0a0618 100%);
+  }
+
+  /* Top-down cyan glow */
+  :root::after {
+    content: "";
+    position: fixed;
+    top: -30%;
+    left: -20%;
+    width: 60%;
+    height: 60%;
+    pointer-events: none;
+    z-index: 0;
+    background: radial-gradient(ellipse, rgba(0, 255, 255, 0.07) 0%, transparent 70%);
+    filter: blur(20px);
+  }
+
+  /* Bottom magenta glow */
+  body::before {
+    content: "";
+    position: fixed;
+    bottom: -30%;
+    right: -10%;
+    width: 50%;
+    height: 50%;
+    pointer-events: none;
+    z-index: 0;
+    background: radial-gradient(ellipse, rgba(255, 0, 255, 0.08) 0%, transparent 70%);
+    filter: blur(24px);
+  }
+
+  /* ── Perspective grid floor ── */
+  .fixed.inset-0::before {
+    content: "";
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 45%;
+    pointer-events: none;
+    z-index: 1;
+    background:
+      /* Horizontal lines with perspective */
+      linear-gradient(to bottom,
+        transparent 0%,
+        rgba(0, 255, 255, 0.03) 100%),
+      repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 48px,
+        rgba(0, 255, 255, 0.08) 49px
+      );
+    transform: perspective(400px) rotateX(60deg);
+    transform-origin: bottom center;
+    mask-image: linear-gradient(to top, rgba(0,0,0,0.4) 0%, transparent 80%);
+    -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,0.4) 0%, transparent 80%);
+  }
+
+  /* ── CRT scanlines (subtle, top layer) ── */
   :root[data-layout-variant="cockpit"] body::after {
     content: "";
     position: fixed;
     inset: 0;
     pointer-events: none;
-    z-index: 999;
+    z-index: 9999;
     background: repeating-linear-gradient(
       to bottom,
       transparent 0px,
       transparent 3px,
-      rgba(0, 0, 0, 0.15) 3px,
-      rgba(0, 0, 0, 0.15) 4px
+      rgba(0, 0, 0, 0.18) 3px,
+      rgba(0, 0, 0, 0.18) 4px
     );
     mix-blend-mode: multiply;
   }
 
-  /* Neon glow on cards */
-  [data-layout-variant="cockpit"] .border-border {
-    position: relative;
+  /* ── Neon glow on primary elements ── */
+  .bg-primary\/20 {
+    box-shadow: 0 0 12px rgba(255, 0, 255, 0.5), 0 0 24px rgba(255, 0, 255, 0.2);
   }
 
-  /* Cyan accent line on active elements */
-  *:focus-visible {
-    outline: 1px solid rgba(0, 255, 255, 0.6);
-    outline-offset: 2px;
+  /* ── Glow pulse animation ── */
+  @keyframes cyber-glow-pulse {
+    0%, 100% {
+      box-shadow: 0 0 6px rgba(255, 0, 255, 0.5), 0 0 12px rgba(255, 0, 255, 0.2);
+    }
+    50% {
+      box-shadow: 0 0 14px rgba(255, 0, 255, 0.8), 0 0 28px rgba(0, 255, 255, 0.3), 0 0 42px rgba(255, 0, 255, 0.15);
+    }
+  }
+
+  @keyframes cyan-glow-pulse {
+    0%, 100% {
+      box-shadow: 0 0 6px rgba(0, 255, 255, 0.4), 0 0 12px rgba(0, 255, 255, 0.15);
+    }
+    50% {
+      box-shadow: 0 0 12px rgba(0, 255, 255, 0.7), 0 0 24px rgba(0, 255, 255, 0.25);
+    }
+  }
+
+  @keyframes glitch-flicker {
+    0%, 92%, 94%, 96%, 100% { opacity: 1; }
+    93%, 95% { opacity: 0.7; transform: translateX(1px); }
+  }
+
+  @keyframes text-glitch {
+    0%, 90%, 92%, 94%, 100% {
+      text-shadow: 0 0 8px rgba(0, 255, 255, 0.6), 0 0 16px rgba(0, 255, 255, 0.3);
+    }
+    91%, 93% {
+      text-shadow: -2px 0 rgba(255, 0, 255, 0.8), 2px 0 rgba(0, 255, 255, 0.8), 0 0 8px rgba(255, 0, 255, 0.6);
+    }
+  }
+
+  /* Active session indicators */
+  .rounded-full.bg-green-400 {
+    animation: cyber-glow-pulse 2s ease-in-out infinite;
+  }
+
+  /* Active tab / selected state */
+  .border-accent\/50 {
     box-shadow: 0 0 8px rgba(0, 255, 255, 0.3);
   }
 
-  /* Animated glow pulse on primary badges */
-  @keyframes cyberpunk-pulse {
-    0%, 100% { box-shadow: 0 0 4px rgba(255, 0, 255, 0.4); }
-    50% { box-shadow: 0 0 12px rgba(255, 0, 255, 0.7), 0 0 20px rgba(0, 255, 255, 0.3); }
+  /* Badge glow */
+  .border-border {
+    position: relative;
   }
 
-  .bg-primary\/20 {
-    animation: cyberpunk-pulse 3s ease-in-out infinite;
+  /* ── Card corner accents ── */
+  .border-border\/50 {
+    position: relative;
+  }
+  .border-border\/50::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 16px;
+    right: 16px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.5), transparent);
+  }
+  .border-border\/50::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    left: 16px;
+    right: 16px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 0, 255, 0.4), transparent);
   }
 
-  /* Override scrollbar — cyan track */
+  /* ── Input focus neon ── */
+  input:focus, textarea:focus {
+    outline: none;
+    border-color: rgba(0, 255, 255, 0.6) !important;
+    box-shadow: 0 0 0 1px rgba(0, 255, 255, 0.3), 0 0 12px rgba(0, 255, 255, 0.2);
+    animation: text-glitch 4s ease-in-out infinite;
+  }
+
+  /* ── Checkbox neon ── */
+  input[type="checkbox"]:checked {
+    accent-color: #ff00ff;
+    box-shadow: 0 0 6px rgba(255, 0, 255, 0.5);
+  }
+
+  /* ── Custom scrollbar ── */
   ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
+    width: 5px;
+    height: 5px;
   }
   ::-webkit-scrollbar-track {
-    background: rgba(0, 255, 255, 0.05);
+    background: rgba(0, 255, 255, 0.03);
   }
   ::-webkit-scrollbar-thumb {
-    background: rgba(0, 255, 255, 0.3);
+    background: linear-gradient(to bottom, rgba(255, 0, 255, 0.6), rgba(0, 255, 255, 0.4));
     border-radius: 3px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(0, 255, 255, 0.5);
+    background: linear-gradient(to bottom, rgba(255, 0, 255, 0.9), rgba(0, 255, 255, 0.7));
+  }
+
+  /* ── Hover glow on cards ── */
+  .hover\:bg-foreground\/5:hover {
+    box-shadow: inset 0 0 20px rgba(0, 255, 255, 0.05);
+  }
+
+  /* ── Neon text on headings ── */
+  .text-xl.font-bold {
+    text-shadow: 0 0 20px rgba(255, 0, 255, 0.4);
+    animation: text-glitch 8s ease-in-out infinite;
+  }
+
+  /* ── SVG glow fix ── */
+  svg text {
+    filter: drop-shadow(0 0 2px rgba(0, 255, 255, 0.5));
+  }
+
+  /* ── Cockpit sidebar glow edge ── */
+  [data-layout-variant="cockpit"] .border-r {
+    box-shadow: inset -1px 0 0 rgba(0, 255, 255, 0.1);
+  }
+
+  /* ── Loading spinner color ── */
+  .animate-spin {
+    border-color: rgba(0, 255, 255, 0.3);
+    border-top-color: #00ffff;
   }
